@@ -133,7 +133,7 @@ public class NetworQRModule extends ReactContextBaseJavaModule {
     public void updateWidget(String linkedinUrl, String username) {
         // Save data to shared preferences
         SharedPreferences prefs = getReactApplicationContext()
-            .getSharedPreferences("linkedin_qr", Context.MODE_PRIVATE);
+            .getSharedPreferences("NetworQRWidgetPrefs", Context.MODE_PRIVATE);
         prefs.edit()
             .putString("linkedin_url", linkedinUrl)
             .putString("username", username)

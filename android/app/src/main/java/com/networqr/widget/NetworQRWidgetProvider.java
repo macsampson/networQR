@@ -39,7 +39,7 @@ public class NetworQRWidgetProvider extends AppWidgetProvider {
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         String linkedinUrl = prefs.getString(KEY_LINKEDIN_URL, DEFAULT_URL);
 
-        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_networqr);
+        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_layout);
 
         // Generate QR code bitmap
         try {
@@ -52,18 +52,10 @@ public class NetworQRWidgetProvider extends AppWidgetProvider {
             views.setImageViewResource(R.id.qr_image, R.mipmap.networqr);
         }
 
-        // Set up a click intent to open LinkedIn (for Profile button)
-        Intent profileIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(linkedinUrl));
-        PendingIntent profilePendingIntent = PendingIntent.getActivity(context, 1, profileIntent, PendingIntent.FLAG_IMMUTABLE);
-        views.setOnClickPendingIntent(R.id.btn_profile, profilePendingIntent);
-
-        // Set up a click intent to open a QR scanner app (for Scan button)
-        Intent scanIntent = new Intent("com.google.zxing.client.android.SCAN");
-        PendingIntent scanPendingIntent = PendingIntent.getActivity(context, 2, scanIntent, PendingIntent.FLAG_IMMUTABLE);
-        views.setOnClickPendingIntent(R.id.btn_scan, scanPendingIntent);
-
-        // Optionally, keep the widget container click to open LinkedIn as well
-        views.setOnClickPendingIntent(R.id.widget_container, profilePendingIntent);
+        // Make the widget container clickable to open LinkedIn
+        Intent containerIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(linkedinUrl));
+        PendingIntent containerPendingIntent = PendingIntent.getActivity(context, 0, containerIntent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        views.setOnClickPendingIntent(R.id.widget_container, containerPendingIntent);
 
         appWidgetManager.updateAppWidget(appWidgetId, views);
     }
