@@ -14,7 +14,7 @@ import { Ionicons } from "@expo/vector-icons"
 import { LinkedInService } from "../utils/linkedin"
 import { StorageService } from "../utils/storage"
 import { UserProfile } from "../types"
-import { updateWidgetLinkedinUrl } from "../utils/widgetService"
+import { updateWidgetLinkedinProfile } from "../utils/widgetService"
 
 interface OnboardingScreenProps {
   onSetupComplete: (profile: UserProfile) => void
@@ -28,16 +28,21 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
 
   const handleSaveProfile = async () => {
     if (!linkedinUrl.trim()) {
-      Alert.alert("Error", "Please enter your LinkedIn profile URL")
+      Alert.alert("Error", "Please enter your LinkedIn profile URL or username")
       return
     }
 
-    const normalizedUrl = LinkedInService.normalizeLinkedInUrl(linkedinUrl)
+    let normalizedUrl = linkedinUrl.trim()
+    // If input looks like a username (no slashes, no http), convert to full URL
+    if (!normalizedUrl.startsWith("http") && !normalizedUrl.includes("/")) {
+      normalizedUrl = `https://linkedin.com/in/${normalizedUrl}`
+    }
+    normalizedUrl = LinkedInService.normalizeLinkedInUrl(normalizedUrl)
 
     if (!LinkedInService.validateLinkedInUrl(normalizedUrl)) {
       Alert.alert(
-        "Invalid URL",
-        "Please enter a valid LinkedIn profile URL (e.g., https://linkedin.com/in/username)"
+        "Invalid Input",
+        "Please enter a valid LinkedIn profile URL (e.g., https://linkedin.com/in/username) or just your LinkedIn username."
       )
       return
     }
@@ -51,7 +56,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
       }
 
       await StorageService.saveUserProfile(profile)
-      updateWidgetLinkedinUrl(profile.linkedinUrl)
+      updateWidgetLinkedinProfile(profile.linkedinUrl)
       onSetupComplete(profile)
     } catch (error) {
       Alert.alert("Error", "Failed to save profile. Please try again.")
@@ -73,22 +78,22 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
             size={80}
             color="#0077B5"
           />
-          <Text style={styles.title}>LinkedIn QR Widget</Text>
+          <Text style={styles.title}>NetworQR</Text>
           <Text style={styles.subtitle}>
-            Generate your LinkedIn QR code and add it to your home screen
+            Generate your networking QR code and add it to your home screen
           </Text>
         </View>
 
         <View style={styles.form}>
-          <Text style={styles.label}>LinkedIn Profile URL</Text>
+          <Text style={styles.label}>LinkedIn Profile URL or Username</Text>
           <TextInput
             style={styles.input}
-            placeholder="https://linkedin.com/in/username"
+            placeholder="username or https://linkedin.com/in/username"
             value={linkedinUrl}
             onChangeText={setLinkedinUrl}
             autoCapitalize="none"
             autoCorrect={false}
-            keyboardType="url"
+            keyboardType="default"
             editable={!isLoading}
           />
 
