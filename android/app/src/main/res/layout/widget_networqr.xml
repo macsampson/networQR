@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:src="@mipmap/ic_launcher"
+        android:src="@mipmap/networqr"
         android:contentDescription="NetworQR" />
 
     <TextView
@@ -25,4 +25,36 @@
         android:textColor="#0077B5"
         android:textSize="14sp"
         android:paddingTop="8dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="8dp">
+
+        <Button
+            android:id="@+id/btn_profile"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Profile"
+            android:textAllCaps="false"
+            android:backgroundTint="#0077B5"
+            android:textColor="#fff" />
+
+        <Space
+            android:layout_width="12dp"
+            android:layout_height="wrap_content" />
+
+        <Button
+            android:id="@+id/btn_scan"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Scan"
+            android:textAllCaps="false"
+            android:backgroundTint="#0077B5"
+            android:textColor="#fff" />
+    </LinearLayout>
 </LinearLayout> 

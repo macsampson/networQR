@@ -39,7 +39,7 @@ public class NetworQRWidgetProvider extends AppWidgetProvider {
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         String linkedinUrl = prefs.getString(KEY_LINKEDIN_URL, DEFAULT_URL);
 
-        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_linkedin_qr);
+        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_networqr);
 
         // Generate QR code bitmap
         try {
@@ -49,13 +49,21 @@ public class NetworQRWidgetProvider extends AppWidgetProvider {
         } catch (WriterException e) {
             e.printStackTrace();
             // fallback: show app icon
-            views.setImageViewResource(R.id.qr_image, R.mipmap.ic_launcher);
+            views.setImageViewResource(R.id.qr_image, R.mipmap.networqr);
         }
 
-        // Set up a click intent to open LinkedIn
-        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(linkedinUrl));
-        PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE);
-        views.setOnClickPendingIntent(R.id.widget_container, pendingIntent);
+        // Set up a click intent to open LinkedIn (for Profile button)
+        Intent profileIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(linkedinUrl));
+        PendingIntent profilePendingIntent = PendingIntent.getActivity(context, 1, profileIntent, PendingIntent.FLAG_IMMUTABLE);
+        views.setOnClickPendingIntent(R.id.btn_profile, profilePendingIntent);
+
+        // Set up a click intent to open a QR scanner app (for Scan button)
+        Intent scanIntent = new Intent("com.google.zxing.client.android.SCAN");
+        PendingIntent scanPendingIntent = PendingIntent.getActivity(context, 2, scanIntent, PendingIntent.FLAG_IMMUTABLE);
+        views.setOnClickPendingIntent(R.id.btn_scan, scanPendingIntent);
+
+        // Optionally, keep the widget container click to open LinkedIn as well
+        views.setOnClickPendingIntent(R.id.widget_container, profilePendingIntent);
 
         appWidgetManager.updateAppWidget(appWidgetId, views);
     }
