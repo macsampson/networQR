@@ -1,6 +1,6 @@
-# LinkedIn QR Widget App
+# NetworQR App
 
-A React Native mobile app that generates and displays LinkedIn QR codes, with Android home screen widget functionality.
+A React Native mobile app that generates and displays networking QR codes, with Android home screen widget functionality.
 
 ## 🚀 Features
 
@@ -8,7 +8,7 @@ A React Native mobile app that generates and displays LinkedIn QR codes, with An
 - **QR Code Generation**: Automatically generates a scannable QR code from your LinkedIn URL
 - **Profile Management**: Persistent storage of your LinkedIn profile data
 - **Deep Linking**: Tap to open LinkedIn profile in browser or LinkedIn app
-- **Share Functionality**: Share your LinkedIn QR code with others
+- **Share Functionality**: Share your networking QR code with others
 - **Android Widget Ready**: Prepared for Android home screen widget implementation
 
 ## 📱 Platform Support
@@ -42,7 +42,7 @@ A React Native mobile app that generates and displays LinkedIn QR codes, with An
 
    ```bash
    git clone <repository-url>
-   cd linkedin-qr
+   cd networqr
    ```
 
 2. **Install dependencies**:
@@ -72,7 +72,7 @@ A React Native mobile app that generates and displays LinkedIn QR codes, with An
 
 ### Main Features
 
-- **View QR Code**: Your LinkedIn QR code is displayed prominently
+- **View QR Code**: Your networking QR code is displayed prominently
 - **Open LinkedIn**: Tap to open your LinkedIn profile
 - **Share QR**: Share your QR code with others
 - **Reset Profile**: Clear saved data and start over

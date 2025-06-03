@@ -1,4 +1,4 @@
-package com.linkedinqr.widget;
+package com.networqr.widget;
 
 import androidx.annotation.NonNull;
 
@@ -11,12 +11,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class LinkedinQRBridgePackage implements ReactPackage {
+public class NetworQRBridgePackage implements ReactPackage {
     @NonNull
     @Override
     public List<NativeModule> createNativeModules(@NonNull ReactApplicationContext reactContext) {
         List<NativeModule> modules = new ArrayList<>();
-        modules.add(new LinkedinQRBridgeModule(reactContext));
+        modules.add(new NetworQRBridgeModule(reactContext));
         return modules;
     }
 

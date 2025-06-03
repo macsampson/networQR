@@ -51,10 +51,10 @@ export const QRDisplayScreen: React.FC<QRDisplayScreenProps> = ({
       // For now, show instructions since Android widget requires native implementation
       Alert.alert(
         "Add to Home Screen",
-        "To add the LinkedIn QR widget to your home screen:\n\n" +
+        "To add the NetworQR widget to your home screen:\n\n" +
           "1. Long press on your home screen\n" +
           '2. Tap "Widgets"\n' +
-          '3. Find "LinkedIn QR" widget\n' +
+          '3. Find "NetworQR" widget\n' +
           "4. Drag it to your home screen\n\n" +
           "Note: Widget functionality requires additional native Android development.",
         [{ text: "Got it" }]
@@ -89,16 +89,13 @@ export const QRDisplayScreen: React.FC<QRDisplayScreenProps> = ({
     )
   }
 
-  const username = LinkedInService.extractUsername(userProfile.linkedinUrl)
-
   return (
     <ScrollView
       style={styles.container}
       contentContainerStyle={styles.content}
     >
       <View style={styles.header}>
-        <Text style={styles.title}>Your LinkedIn QR Code</Text>
-        <Text style={styles.subtitle}>@{username}</Text>
+        <Text style={styles.title}>Your NetworQR Code</Text>
       </View>
 
       <View style={styles.qrContainer}>
@@ -198,12 +195,6 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     color: "#333",
     textAlign: "center",
-  },
-  subtitle: {
-    fontSize: 16,
-    color: "#0077B5",
-    marginTop: 5,
-    fontWeight: "500",
   },
   qrContainer: {
     alignItems: "center",

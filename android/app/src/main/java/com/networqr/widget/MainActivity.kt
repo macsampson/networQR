@@ -1,4 +1,4 @@
-package com.linkedinqr.widget
+package com.networqr.widget
 
 import android.os.Build
 import android.os.Bundle

@@ -1,28 +1,28 @@
 {
   "expo": {
-    "name": "LinkedIn QR Widget",
-    "slug": "linkedin-qr-widget",
+    "name": "NetworQR",
+    "slug": "networqr",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/icon1.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/icon1.png",
       "resizeMode": "contain",
       "backgroundColor": "#0077B5"
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.linkedinqr.widget"
+      "bundleIdentifier": "com.networqr.widget"
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/icon1.png",
         "backgroundColor": "#0077B5"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.linkedinqr.widget",
+      "package": "com.networqr.widget",
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.CAMERA"
@@ -43,9 +43,14 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "scheme": "linkedin-qr-widget",
+    "scheme": "networqr",
     "platforms": ["android", "web"],
-    "description": "Generate and display your LinkedIn QR code as a home screen widget",
-    "primaryColor": "#0077B5"
+    "description": "Generate and display your networking QR code as a home screen widget. No more trying to remember how to find your QR code on LinkedIn!",
+    "primaryColor": "#0077B5",
+    "extra": {
+      "eas": {
+        "projectId": "579b448f-9dea-42c6-89ac-552cbcc902ee"
+      }
+    }
   }
 }

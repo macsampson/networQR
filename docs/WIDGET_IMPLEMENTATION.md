@@ -1,10 +1,10 @@
 # Android Widget Implementation Guide
 
-This document outlines how to implement the Android home screen widget functionality for the LinkedIn QR Widget app.
+This document outlines how to implement the Android home screen widget functionality for the NetworQR app.
 
 ## Overview
 
-The Android widget will display the user's LinkedIn QR code on the home screen and allow tapping to open the LinkedIn profile.
+The Android widget will display the user's networking QR code on the home screen and allow tapping to open the profile.
 
 ## Implementation Approach
 
@@ -22,10 +22,10 @@ The Android widget will display the user's LinkedIn QR code on the home screen a
 
 ## Native Android Widget Components
 
-### 1. Widget Provider (`LinkedInQRWidgetProvider.java`)
+### 1. Widget Provider (`NetworQRWidgetProvider.java`)
 
 ```java
-public class LinkedInQRWidgetProvider extends AppWidgetProvider {
+public class NetworQRWidgetProvider extends AppWidgetProvider {
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
         // Update widget with QR code
@@ -70,7 +70,7 @@ public class LinkedInQRWidgetProvider extends AppWidgetProvider {
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:scaleType="fitCenter"
-        android:contentDescription="LinkedIn QR Code" />
+        android:contentDescription="NetworQR Code" />
 
     <TextView
         android:id="@+id/username_text"
@@ -101,7 +101,7 @@ public class LinkedInQRWidgetProvider extends AppWidgetProvider {
 ### 4. Manifest Declaration (`AndroidManifest.xml`)
 
 ```xml
-<receiver android:name=".LinkedInQRWidgetProvider"
+<receiver android:name=".NetworQRWidgetProvider"
     android:exported="true">
     <intent-filter>
         <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -113,14 +113,14 @@ public class LinkedInQRWidgetProvider extends AppWidgetProvider {
 
 ## Bridge to React Native
 
-### 1. Native Module (`LinkedInQRModule.java`)
+### 1. Native Module (`NetworQRModule.java`)
 
 ```java
-@ReactModule(name = LinkedInQRModule.NAME)
-public class LinkedInQRModule extends ReactContextBaseJavaModule {
-    public static final String NAME = "LinkedInQRModule";
+@ReactModule(name = NetworQRModule.NAME)
+public class NetworQRModule extends ReactContextBaseJavaModule {
+    public static final String NAME = "NetworQRModule";
 
-    public LinkedInQRModule(ReactApplicationContext reactContext) {
+    public NetworQRModule(ReactApplicationContext reactContext) {
         super(reactContext);
     }
 
@@ -142,10 +142,10 @@ public class LinkedInQRModule extends ReactContextBaseJavaModule {
         // Trigger widget update
         Context context = getReactApplicationContext();
         AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(context);
-        ComponentName provider = new ComponentName(context, LinkedInQRWidgetProvider.class);
+        ComponentName provider = new ComponentName(context, NetworQRWidgetProvider.class);
         int[] appWidgetIds = appWidgetManager.getAppWidgetIds(provider);
 
-        Intent intent = new Intent(context, LinkedInQRWidgetProvider.class);
+        Intent intent = new Intent(context, NetworQRWidgetProvider.class);
         intent.setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
         intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, appWidgetIds);
         context.sendBroadcast(intent);
@@ -159,16 +159,16 @@ public class LinkedInQRModule extends ReactContextBaseJavaModule {
 // utils/widgetService.ts
 import { NativeModules } from "react-native"
 
-const { LinkedInQRModule } = NativeModules
+const { NetworQRModule } = NativeModules
 
 export class WidgetService {
   static async updateWidget(
     linkedinUrl: string,
     username: string
   ): Promise<void> {
-    if (LinkedInQRModule) {
+    if (NetworQRModule) {
       try {
-        await LinkedInQRModule.updateWidget(linkedinUrl, username)
+        await NetworQRModule.updateWidget(linkedinUrl, username)
         console.log("Widget updated successfully")
       } catch (error) {
         console.error("Error updating widget:", error)
@@ -180,7 +180,7 @@ export class WidgetService {
   }
 
   static isWidgetSupported(): boolean {
-    return !!LinkedInQRModule
+    return !!NetworQRModule
   }
 }
 ```
@@ -262,7 +262,7 @@ public class QRCodeGenerator {
         "expo-dev-client",
         {
           "android": {
-            "includeNativeModules": ["LinkedInQRModule"]
+            "includeNativeModules": ["NetworQRModule"]
           }
         }
       ]

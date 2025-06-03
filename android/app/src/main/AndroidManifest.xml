@@ -25,24 +25,24 @@
         <action android:name="android.intent.action.VIEW"/>
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
-        <data android:scheme="linkedin-qr-widget"/>
-        <data android:scheme="exp+linkedin-qr-widget"/>
+        <data android:scheme="networqr"/>
+        <data android:scheme="exp+networqr"/>
       </intent-filter>
       <intent-filter data-generated="true">
         <action android:name="android.intent.action.VIEW"/>
         <data android:scheme="https" android:host="linkedin.com"/>
-        <data android:scheme="exp+linkedin-qr-widget"/>
+        <data android:scheme="exp+networqr"/>
         <category android:name="android.intent.category.BROWSABLE"/>
         <category android:name="android.intent.category.DEFAULT"/>
       </intent-filter>
     </activity>
-    <receiver android:name=".LinkedinQRWidgetProvider"
+    <receiver android:name=".NetworQRWidgetProvider"
         android:exported="true">
       <intent-filter>
         <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
       </intent-filter>
       <meta-data android:name="android.appwidget.provider"
-        android:resource="@xml/linkedin_qr_widget_info" />
+        android:resource="@xml/networqr_widget_info" />
     </receiver>
   </application>
 </manifest>
