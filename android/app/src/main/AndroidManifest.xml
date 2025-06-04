@@ -5,6 +5,7 @@
   <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
   <uses-permission android:name="android.permission.VIBRATE"/>
   <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
   <queries>
     <intent>
       <action android:name="android.intent.action.VIEW"/>
@@ -39,6 +40,11 @@
       </intent-filter>
       <meta-data android:name="android.appwidget.provider"
         android:resource="@xml/networqr_widget_info" />
+    </receiver>
+    <receiver android:name=".widget.BootReceiver" android:exported="false">
+        <intent-filter>
+            <action android:name="android.intent.action.BOOT_COMPLETED" />
+        </intent-filter>
     </receiver>
   </application>
 </manifest>
