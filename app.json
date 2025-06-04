@@ -36,7 +36,10 @@
               "host": "linkedin.com"
             }
           ],
-          "category": ["BROWSABLE", "DEFAULT"]
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
         }
       ]
     },
@@ -44,13 +47,17 @@
       "favicon": "./assets/favicon.png"
     },
     "scheme": "networqr",
-    "platforms": ["android", "web"],
+    "platforms": [
+      "android",
+      "web"
+    ],
     "description": "Generate and display your networking QR code as a home screen widget. No more trying to remember how to find your QR code on LinkedIn!",
     "primaryColor": "#0077B5",
     "extra": {
       "eas": {
-        "projectId": "579b448f-9dea-42c6-89ac-552cbcc902ee"
+        "projectId": "b37b6ec7-45a7-446e-8273-2275a1638c80"
       }
-    }
+    },
+    "owner": "opsocket"
   }
 }
