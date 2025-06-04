@@ -4,6 +4,11 @@ import { OnboardingScreen } from "./components/OnboardingScreen"
 import { QRDisplayScreen } from "./components/QRDisplayScreen"
 import { StorageService } from "./utils/storage"
 import { UserProfile } from "./types"
+import QRScannerScreen from "./components/QRScannerScreen"
+import { NavigationContainer } from "@react-navigation/native"
+import { createNativeStackNavigator } from "@react-navigation/native-stack"
+
+const Stack = createNativeStackNavigator()
 
 export default function App() {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null)
@@ -44,20 +49,35 @@ export default function App() {
   }
 
   return (
-    <View style={styles.container}>
-      <StatusBar
-        barStyle="dark-content"
-        backgroundColor="#f8f9fa"
-      />
-      {userProfile ? (
-        <QRDisplayScreen
-          userProfile={userProfile}
-          onReset={handleReset}
+    <NavigationContainer>
+      <Stack.Navigator>
+        {userProfile ? (
+          <Stack.Screen
+            name="Main"
+            options={{ headerShown: false }}
+          >
+            {() => (
+              <QRDisplayScreen
+                userProfile={userProfile}
+                onReset={handleReset}
+              />
+            )}
+          </Stack.Screen>
+        ) : (
+          <Stack.Screen
+            name="Onboarding"
+            options={{ headerShown: false }}
+          >
+            {() => <OnboardingScreen onSetupComplete={handleSetupComplete} />}
+          </Stack.Screen>
+        )}
+        <Stack.Screen
+          name="QRScanner"
+          component={QRScannerScreen}
+          options={{ title: "Scan QR Code" }}
         />
-      ) : (
-        <OnboardingScreen onSetupComplete={handleSetupComplete} />
-      )}
-    </View>
+      </Stack.Navigator>
+    </NavigationContainer>
   )
 }
 

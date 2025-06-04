@@ -28,14 +28,10 @@
         <data android:scheme="networqr"/>
         <data android:scheme="exp+networqr"/>
       </intent-filter>
-      <intent-filter data-generated="true">
-        <action android:name="android.intent.action.VIEW"/>
-        <data android:scheme="https" android:host="linkedin.com"/>
-        <data android:scheme="exp+networqr"/>
-        <category android:name="android.intent.category.BROWSABLE"/>
-        <category android:name="android.intent.category.DEFAULT"/>
-      </intent-filter>
     </activity>
+    <activity android:name=".QrScannerActivity"
+        android:screenOrientation="portrait"
+        android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
     <receiver android:name=".NetworQRWidgetProvider"
         android:exported="true">
       <intent-filter>

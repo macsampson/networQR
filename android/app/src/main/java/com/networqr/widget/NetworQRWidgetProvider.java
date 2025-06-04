@@ -8,18 +8,13 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
-import android.os.StrictMode;
+import android.os.Bundle;
+import android.view.View;
 import android.widget.RemoteViews;
 
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.WriterException;
 import com.journeyapps.barcodescanner.BarcodeEncoder;
-
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
 
 public class NetworQRWidgetProvider extends AppWidgetProvider {
     private static final String PREFS_NAME = "NetworQRWidgetPrefs";
@@ -52,10 +47,34 @@ public class NetworQRWidgetProvider extends AppWidgetProvider {
             views.setImageViewResource(R.id.qr_image, R.mipmap.networqr);
         }
 
-        // Make the widget container clickable to open LinkedIn
-        Intent containerIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(linkedinUrl));
-        PendingIntent containerPendingIntent = PendingIntent.getActivity(context, 0, containerIntent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-        views.setOnClickPendingIntent(R.id.widget_container, containerPendingIntent);
+        // Add button: Open LinkedIn
+        Intent linkedinIntent = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(linkedinUrl));
+        PendingIntent linkedinPendingIntent = PendingIntent.getActivity(context, 1, linkedinIntent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        views.setOnClickPendingIntent(R.id.btn_linkedin, linkedinPendingIntent);
+
+        // Add button: Scan QR (launch QrScannerActivity, which launches in-app QR scanner)
+        Intent scanIntent = new Intent(context, QrScannerActivity.class);
+        PendingIntent scanPendingIntent = PendingIntent.getActivity(context, 2, scanIntent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        views.setOnClickPendingIntent(R.id.btn_scan_qr, scanPendingIntent);
+
+        // Hide button text if widget is initially small
+        AppWidgetManager mgr = AppWidgetManager.getInstance(context);
+        Bundle options = mgr.getAppWidgetOptions(appWidgetId);
+        int minWidth = options != null ? options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0) : 0;
+        if (minWidth < 180) {
+            views.setViewVisibility(R.id.text_profile, View.GONE);
+            views.setViewVisibility(R.id.text_scan, View.GONE);
+        } else {
+            views.setViewVisibility(R.id.text_profile, View.VISIBLE);
+            views.setViewVisibility(R.id.text_scan, View.VISIBLE);
+        }
+
+        // Open NetworQR app when main widget area is clicked
+        Intent launchAppIntent = new Intent(context, MainActivity.class);
+        PendingIntent launchAppPendingIntent = PendingIntent.getActivity(
+            context, 0, launchAppIntent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT
+        );
+        views.setOnClickPendingIntent(R.id.widget_container, launchAppPendingIntent);
 
         appWidgetManager.updateAppWidget(appWidgetId, views);
     }
@@ -68,5 +87,20 @@ public class NetworQRWidgetProvider extends AppWidgetProvider {
             .putString(KEY_PROFILE_NAME, name)
             .putString(KEY_PROFILE_PHOTO, photoUrl)
             .apply();
+    }
+
+    @Override
+    public void onAppWidgetOptionsChanged(Context context, AppWidgetManager appWidgetManager, int appWidgetId, Bundle newOptions) {
+        super.onAppWidgetOptionsChanged(context, appWidgetManager, appWidgetId, newOptions);
+        int minWidth = newOptions.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH);
+        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_layout);
+        if (minWidth < 180) {
+            views.setViewVisibility(R.id.text_profile, View.GONE);
+            views.setViewVisibility(R.id.text_scan, View.GONE);
+        } else {
+            views.setViewVisibility(R.id.text_profile, View.VISIBLE);
+            views.setViewVisibility(R.id.text_scan, View.VISIBLE);
+        }
+        appWidgetManager.updateAppWidget(appWidgetId, views);
     }
 } 

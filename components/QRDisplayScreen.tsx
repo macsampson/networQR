@@ -14,10 +14,19 @@ import { Ionicons } from "@expo/vector-icons"
 import { LinkedInService } from "../utils/linkedin"
 import { StorageService } from "../utils/storage"
 import { UserProfile } from "../types"
+import { useNavigation } from "@react-navigation/native"
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack"
 
 interface QRDisplayScreenProps {
   userProfile: UserProfile
   onReset: () => void
+}
+
+// Define the navigation stack type
+type RootStackParamList = {
+  Main: undefined
+  Onboarding: undefined
+  QRScanner: undefined
 }
 
 export const QRDisplayScreen: React.FC<QRDisplayScreenProps> = ({
@@ -28,6 +37,8 @@ export const QRDisplayScreen: React.FC<QRDisplayScreenProps> = ({
   const qrRef = useRef<any>(null)
   const { width } = Dimensions.get("window")
   const qrSize = Math.min(width - 80, 280)
+  const navigation =
+    useNavigation<NativeStackNavigationProp<RootStackParamList>>()
 
   const handleOpenLinkedIn = async () => {
     await LinkedInService.openLinkedInProfile(userProfile.linkedinUrl)
@@ -55,8 +66,7 @@ export const QRDisplayScreen: React.FC<QRDisplayScreenProps> = ({
           "1. Long press on your home screen\n" +
           '2. Tap "Widgets"\n' +
           '3. Find "NetworQR" widget\n' +
-          "4. Drag it to your home screen\n\n" +
-          "Note: Widget functionality requires additional native Android development.",
+          "4. Drag it to your home screen\n\n",
         [{ text: "Got it" }]
       )
     } catch (error) {
@@ -152,6 +162,18 @@ export const QRDisplayScreen: React.FC<QRDisplayScreenProps> = ({
           />
           <Text style={styles.secondaryButtonText}>Share</Text>
         </TouchableOpacity>
+
+        {/* <TouchableOpacity
+          style={styles.secondaryButton}
+          onPress={() => navigation.navigate("QRScanner")}
+        >
+          <Ionicons
+            name="qr-code-outline"
+            size={20}
+            color="#0077B5"
+          />
+          <Text style={styles.secondaryButtonText}>Scan QR</Text>
+        </TouchableOpacity> */}
 
         <TouchableOpacity
           style={styles.resetButton}

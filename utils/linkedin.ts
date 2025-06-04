@@ -41,12 +41,22 @@ export class LinkedInService {
    */
   static async openLinkedInProfile(url: string): Promise<void> {
     try {
-      const canOpen = await Linking.canOpenURL(url)
-      if (canOpen) {
+      // Extract username from the LinkedIn URL
+      const username = LinkedInService.extractUsername(url)
+      if (username) {
+        const appUrl = `linkedin://in/${username}`
+        const canOpenApp = await Linking.canOpenURL(appUrl)
+        if (canOpenApp) {
+          await Linking.openURL(appUrl)
+          return
+        }
+      }
+      // Fallback to web URL
+      const canOpenWeb = await Linking.canOpenURL(url)
+      if (canOpenWeb) {
         await Linking.openURL(url)
       } else {
-        console.error("Cannot open LinkedIn URL:", url)
-        // Fallback to browser
+        // Fallback to LinkedIn homepage
         await Linking.openURL(`https://linkedin.com`)
       }
     } catch (error) {
