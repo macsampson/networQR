@@ -2,7 +2,7 @@
   "expo": {
     "name": "NetworQR",
     "slug": "networqr",
-    "version": "1.0.0",
+    "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -36,10 +36,7 @@
               "host": "linkedin.com"
             }
           ],
-          "category": [
-            "BROWSABLE",
-            "DEFAULT"
-          ]
+          "category": ["BROWSABLE", "DEFAULT"]
         }
       ]
     },
@@ -47,10 +44,7 @@
       "favicon": "./assets/favicon.png"
     },
     "scheme": "networqr",
-    "platforms": [
-      "android",
-      "web"
-    ],
+    "platforms": ["android", "web"],
     "description": "Generate and display your networking QR code as a home screen widget. No more trying to remember how to find your QR code on LinkedIn!",
     "primaryColor": "#0077B5",
     "extra": {
