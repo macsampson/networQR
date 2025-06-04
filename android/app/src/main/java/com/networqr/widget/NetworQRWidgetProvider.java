@@ -49,6 +49,8 @@ public class NetworQRWidgetProvider extends AppWidgetProvider {
 
         // Add button: Open LinkedIn
         Intent linkedinIntent = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(linkedinUrl));
+        // Experiment: Add flags to try to force LinkedIn to always open the profile
+        linkedinIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent linkedinPendingIntent = PendingIntent.getActivity(context, 1, linkedinIntent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         views.setOnClickPendingIntent(R.id.btn_linkedin, linkedinPendingIntent);
 
