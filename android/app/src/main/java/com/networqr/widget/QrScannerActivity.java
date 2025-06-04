@@ -30,6 +30,7 @@ public class QrScannerActivity extends AppCompatActivity {
     private static final int CAMERA_PERMISSION_REQUEST = 1;
     private PreviewView previewView;
     private ExecutorService cameraExecutor;
+    private ProcessCameraProvider cameraProvider;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,7 +51,7 @@ public class QrScannerActivity extends AppCompatActivity {
         ListenableFuture<ProcessCameraProvider> cameraProviderFuture = ProcessCameraProvider.getInstance(this);
         cameraProviderFuture.addListener(() -> {
             try {
-                ProcessCameraProvider cameraProvider = cameraProviderFuture.get();
+                cameraProvider = cameraProviderFuture.get();
                 Preview preview = new Preview.Builder().build();
                 preview.setSurfaceProvider(previewView.getSurfaceProvider());
 
@@ -71,7 +72,13 @@ public class QrScannerActivity extends AppCompatActivity {
                                         String rawValue = barcode.getRawValue();
                                         if (rawValue != null) {
                                             runOnUiThread(() -> {
-                                                if (rawValue.startsWith("https://linkedin.com/") || rawValue.startsWith("https://www.linkedin.com/")) {
+                                                if (cameraProvider != null) {
+                                                    cameraProvider.unbindAll();
+                                                }
+                                                if (cameraExecutor != null && !cameraExecutor.isShutdown()) {
+                                                    cameraExecutor.shutdown();
+                                                }
+                                                if (rawValue.startsWith("https://linkedin.com/in/") || rawValue.startsWith("https://www.linkedin.com/in/")) {
                                                     Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(rawValue));
                                                     intent.setPackage("com.linkedin.android");
                                                     PackageManager pm = getPackageManager();
@@ -124,7 +131,10 @@ public class QrScannerActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        if (cameraExecutor != null) {
+        if (cameraProvider != null) {
+            cameraProvider.unbindAll();
+        }
+        if (cameraExecutor != null && !cameraExecutor.isShutdown()) {
             cameraExecutor.shutdown();
         }
     }
