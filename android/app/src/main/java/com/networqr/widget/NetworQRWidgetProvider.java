@@ -37,21 +37,41 @@ public class NetworQRWidgetProvider extends AppWidgetProvider {
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_layout);
 
         // Generate QR code bitmap
-        try {
-            BarcodeEncoder barcodeEncoder = new BarcodeEncoder();
-            Bitmap bitmap = barcodeEncoder.encodeBitmap(linkedinUrl, BarcodeFormat.QR_CODE, 400, 400);
-            views.setImageViewBitmap(R.id.qr_image, bitmap);
-        } catch (WriterException e) {
-            e.printStackTrace();
-            // fallback: show app icon
-            views.setImageViewResource(R.id.qr_image, R.mipmap.networqr);
+        if (linkedinUrl != null && !linkedinUrl.trim().isEmpty()) {
+            // There is a non-empty URL, try to generate QR code
+            try {
+                BarcodeEncoder barcodeEncoder = new BarcodeEncoder();
+                Bitmap bitmap = barcodeEncoder.encodeBitmap(linkedinUrl, BarcodeFormat.QR_CODE, 400, 400);
+                views.setImageViewBitmap(R.id.qr_image, bitmap);
+                // Optionally, ensure a generic label is not shown or set a specific one
+                // views.setViewVisibility(R.id.widget_label, View.GONE); 
+            } catch (WriterException e) {
+                e.printStackTrace();
+                // Fallback if QR generation fails for a non-empty URL (should be rare)
+                // Display an error state or a clear "QR not available" visual
+                views.setImageViewResource(R.id.qr_image, R.mipmap.ic_launcher); // Placeholder for error
+                views.setTextViewText(R.id.widget_label, "Error: QR Unavailable");
+                views.setViewVisibility(R.id.widget_label, View.VISIBLE);
+            }
+        } else {
+            // URL is empty or null (profile not set or has been reset)
+            // Display a "not configured" state.
+            // You might want a different icon or to hide the ImageView and show text.
+            views.setImageViewResource(R.id.qr_image, R.mipmap.ic_launcher); // Placeholder for "not set"
+            views.setTextViewText(R.id.widget_label, "Profile not set in app");
+            views.setViewVisibility(R.id.widget_label, View.VISIBLE);
         }
 
-        // Add button: Open LinkedIn
-        Intent linkedinIntent = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(linkedinUrl));
+        Intent effectiveLinkedinIntent;
+        if (linkedinUrl != null && !linkedinUrl.trim().isEmpty()) {
+            effectiveLinkedinIntent = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(linkedinUrl));
+        } else {
+            // If no URL, clicking the "LinkedIn" button could open the app to prompt setup
+            effectiveLinkedinIntent = new Intent(context, MainActivity.class);
+        }
         // Experiment: Add flags to try to force LinkedIn to always open the profile
-        linkedinIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        PendingIntent linkedinPendingIntent = PendingIntent.getActivity(context, 1, linkedinIntent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        effectiveLinkedinIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent linkedinPendingIntent = PendingIntent.getActivity(context, 1, effectiveLinkedinIntent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         views.setOnClickPendingIntent(R.id.btn_linkedin, linkedinPendingIntent);
 
         // Add button: Scan QR (launch QrScannerActivity, which launches in-app QR scanner)
