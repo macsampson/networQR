@@ -147,7 +147,7 @@ export const QRDisplayScreen: React.FC<QRDisplayScreenProps> = ({
             color="#0077B5"
           />
           <Text style={styles.secondaryButtonText}>
-            {isGeneratingWidget ? "Processing..." : "Add Widget"}
+            {isGeneratingWidget ? "Processing..." : "Add Widget Instructions"}
           </Text>
         </TouchableOpacity>
 
@@ -160,7 +160,7 @@ export const QRDisplayScreen: React.FC<QRDisplayScreenProps> = ({
             size={20}
             color="#0077B5"
           />
-          <Text style={styles.secondaryButtonText}>Share</Text>
+          <Text style={styles.secondaryButtonText}>Share Profile</Text>
         </TouchableOpacity>
 
         {/* <TouchableOpacity
